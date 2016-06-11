@@ -6,7 +6,7 @@ The win32-file gem reopens the core File class, adding several new methods, whil
 
 This was redefined because, in our opinion, the MRI version did not handle root paths properly. Our contention is that the basename of a root path is itself, i.e. getting less than the `//server/share` path doesn't make sense because `//server` (or even just `/`) is not a valid path.
 
-In addition, our version automatically converts all forward slashes to back slashes.
+In addition, our version automatically converts all forward slashes to back slashes, whereas MRI will simply mix and match depending on what the arguments were.
 
     # MRI
     File.basename("C:/")       # => /
@@ -15,3 +15,9 @@ In addition, our version automatically converts all forward slashes to back slas
     # win32-file
     File.basename("C:/")       # => "C:\\"
     File.basename("//foo/bar") # => "\\\\foo\\bar"
+
+### File.dirname
+
+This was originally redefined for the same reasons that `File.basename` was redefined. However, at some point in the Ruby 2.x lifecycle it was modified, and now behaves nearly the same as the win32-file gem. The only exception is that the win32-file gem converts all forward slashes to backslashes.
+
+Consequently, this method may be removed in a future release.
