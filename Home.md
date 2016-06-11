@@ -35,3 +35,9 @@ This was modified because of the change to `File.basename` above, and root path 
     # win32-file
     File.split("C:/")       # => ["C:/", ""]
     File.split("//foo/bar") # => ["/foo/bar", ""]
+
+### File.long_path
+
+This converts a file in 8.3 format into the full path name.
+
+    File.long_path("C:/SOMEFI~1.txt") # => "C:/somefile.txt"
