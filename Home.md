@@ -41,3 +41,9 @@ This was modified because of the change to `File.basename` above, and root path 
 This converts a file in 8.3 format into the full path name.
 
     File.long_path("C:/SOMEFI~1.txt") # => "C:/somefile.txt"
+
+### File.short_path
+
+This converts a long file name into 8.3 format.
+
+    File.short_path("C:/documentation.doc" # => "C:/docume~1.doc"
