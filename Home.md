@@ -20,6 +20,12 @@ In addition, our version automatically converts all forward slashes to back slas
 
 This was originally redefined for the same reasons that `File.basename` was redefined. However, at some point in the Ruby 2.x lifecycle it was modified, and now behaves nearly the same as the win32-file gem. The only exception is that the win32-file gem converts all forward slashes to backslashes.
 
+This is somewhat confusing for us, since it would now seem that MRI is handling root paths between `File.basename` and `File.dirname` differently. To wit:
+
+    # MRI
+    File.dirname("//foo/bar/baz") # => "//foo/bar"
+    File.dirname("//foo/bar")     # => "//foo/bar"
+
 ### File.join
 
 Identical to the MRI method except that it converts all forward slashes to backslashes.
