@@ -47,3 +47,16 @@ This converts a file in 8.3 format into the full path name.
 This converts a long file name into 8.3 format.
 
     File.short_path("C:/documentation.doc" # => "C:/docume~1.doc"
+
+### File.symlink
+
+This was redefined because Windows did not support symlinks until Windows Vista (released in 2006), and core Ruby did not support symlinks until Ruby 2.3.x, which was released in 2016.
+
+This may be removed in a future release.
+
+### File.symlink?
+
+This was redefined for the same reasons as `File.symlink` above.
+
+Note that Ruby 2.3.x currently has a bug where it treats all reparse points as symlinks, and so we have left our own version in the gem for now. See https://bugs.ruby-lang.org/issues/11478 for details.
+
