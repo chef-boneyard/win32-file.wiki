@@ -60,3 +60,18 @@ This was redefined for the same reasons as `File.symlink` above.
 
 Note that Ruby 2.3.x currently has a bug where it treats all reparse points as symlinks, and so we have left our own version in the gem for now. See https://bugs.ruby-lang.org/issues/11478 for details.
 
+### File.realdirpath
+
+This was redefined to handle our added symlink support.
+
+### File.realpath
+
+This was redefined to handle our added symlink support.
+
+### File.readlink
+
+This was redefined to handle our added symlink support.
+
+### File.stat
+
+This was redefined so that it returns a File::Stat struct as defined by the win32-file-stat gem. For all stat methods, e.g. `File.ctime`, `File.blksize`, etc, please see the documentation for the win32-file-stat gem.
